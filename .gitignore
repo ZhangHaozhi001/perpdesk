@@ -1,2 +1,11 @@
 node_modules
 dist
+
+# secrets / wallets — never commit (devnet wallet lives outside this repo)
+.env
+.env.*
+*.key
+*.pem
+*keypair*.json
+devnet-wallet/
+devnet-wallet.json
