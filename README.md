@@ -4,6 +4,10 @@
 
 Built for the Solana Foundation **Perps and Prediction Markets Hackathon** (main track).
 
+## Live demo
+
+**https://zhanghaozhi001.github.io/perpdesk/** — the terminal served as a static build. It reads live Drift devnet market data in the browser; if devnet is unreachable from your network it falls back to clearly-labelled demo data so the full flow still works.
+
 ## What it does
 
 - **Market list** — every Drift devnet perpetual market with live oracle price and hourly funding rate, refreshed every few seconds.
