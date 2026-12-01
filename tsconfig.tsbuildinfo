@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/polyfills.ts","./src/components/MarketList.tsx","./src/components/OrderPanel.tsx","./src/components/PositionsTable.tsx","./src/components/PriceChart.tsx","./src/components/RiskPanel.tsx","./src/lib/driftProvider.ts","./src/lib/mockProvider.ts","./src/lib/risk.ts","./src/lib/types.ts","./vite.config.ts"],"version":"5.9.3"}

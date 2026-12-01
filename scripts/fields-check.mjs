@@ -1,0 +1,15 @@
+import { Connection, Keypair, PublicKey } from '@solana/web3.js';
+import { DriftClient, Wallet, initialize, BulkAccountLoader, convertToNumber, QUOTE_PRECISION, BASE_PRECISION } from '@drift-labs/sdk';
+const cfg = initialize({ env: 'devnet' });
+const connection = new Connection('https://api.devnet.solana.com', 'confirmed');
+const client = new DriftClient({ connection, wallet: new Wallet(Keypair.generate()), programID: new PublicKey(cfg.DRIFT_PROGRAM_ID), accountSubscription: { type: 'polling', accountLoader: new BulkAccountLoader(connection, 'confirmed', 1000) }, env: 'devnet' });
+await client.subscribe();
+const pm = client.getPerpMarketAccount(0);
+console.log('volume24H exists:', pm.amm.volume24H !== undefined, convertToNumber(pm.amm.volume24H, QUOTE_PRECISION));
+const oi = convertToNumber(pm.amm.baseAssetAmountLong.sub(pm.amm.baseAssetAmountShort).abs(), BASE_PRECISION);
+console.log('OI base (SOL):', oi);
+console.log('has getUserAccountPublicKey:', typeof client.getUserAccountPublicKey);
+console.log('has convertToPerpPrecision:', typeof client.convertToPerpPrecision);
+console.log('has placePerpOrder:', typeof client.placePerpOrder);
+await client.unsubscribe();
+process.exit(0);
