@@ -59,6 +59,17 @@ src/
   App.tsx  main.tsx  styles.css
 ```
 
+## Scope & verification notes (honest status)
+
+- **Order types**: market orders only in this build. Limit / trigger orders are on the roadmap, **not** implemented yet.
+- **No order-book / recent-trades panel** in this build; the centre column is the price chart.
+- **Order panel** shows notional and required-margin estimate before you trade. Liquidation price is computed for **open positions** (positions table + risk panel), not as a pre-trade preview.
+- **Chart candles**: the Drift SDK exposes the live oracle price, not historical candles. The series is rendered around the live oracle price — the last price is real, the history segment is illustrative.
+- **Market coverage**: `scripts/drift-read-test.mjs` (same SDK calls as the front end) enumerates **all 30 Drift devnet perpetual markets** and samples oracle price / funding / max leverage on the first markets (run output from 2026-12-05 is kept with the project records: 30 markets, e.g. BTC-PERP funding +26.94%/hr — a real devnet thin-market value). Open interest is computed in `src/lib/driftProvider.ts` from AMM long/short amounts; it is not asserted by the read script.
+- **Risk math**: `src/lib/risk.ts` is pure TypeScript and was verified during development with ad-hoc assertions against hand-computed values (e.g. long SOL liquidation below entry, short BTC liquidation above mark). There is **no automated test suite in this repo yet** — `package.json` has no test script.
+- **Read/write separation**: market-data reads use a throwaway ephemeral keypair (`Keypair.generate()`, never funded, never persisted) because the Drift SDK requires a wallet object; user funds are only touched through the wallet-adapter-bound client created after the user connects their own wallet.
+- There is **no separate SDK package or CLI tool** in this repo; the reusable parts are `src/lib/` (`driftProvider.ts`, `risk.ts`, `types.ts`) inside the terminal app, plus the utility scripts in `scripts/`.
+
 ## Disclaimer
 
 Devnet only — prices, positions and orders carry no real value. Liquidation and funding figures are terminal-side estimates of Drift-style maintenance-margin mechanics, shown for risk awareness.
